@@ -5,5 +5,8 @@ final class NoArvore {
     Localidade valor;
     NoArvore esquerdo;
     NoArvore direito;
-    NoArvore(Localidade valor) { this.valor = valor; }
+
+    NoArvore(Localidade valor) {
+        this.valor = valor;
+    }
 }
