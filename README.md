@@ -73,11 +73,12 @@ A localidade **80 — Ilha** está isolada para demonstrar destinos inalcançáv
 | Vetor com índices a partir de 1 e desperdício de memória | 16; representação real limitada e índices lógicos exatos |
 | Inserção/remoção de vértices | 1 e 4, via cadastro integrado |
 | Adicionar/remover aresta e alterar pesos | 8, opções 1–3 |
-| Vértices, arestas, vizinhos, graus e adjacência | 8, opções 4–5 |
+| Vértices, arestas, vizinhos, graus e adjacência | 8, opções 4–5; a 4 imprime a lista de adjacência |
+| Representação textual das estruturas | 5 e 7 desenham a árvore (E/D); 8 → 4 imprime a lista de adjacência |
 | Duplicatas e vértices inexistentes | Rejeitados antes de modificar a rede |
 | Mão única e mão dupla | 8; mão dupla cria duas arestas de pesos iguais |
 | BFS com fila, níveis, ordem, ausentes e rota | 9; vizinhos em ID crescente |
-| DFS, alcançáveis e ciclo dirigido | 10; cores distinguem recursão ativa e finalizada |
+| DFS, alcançáveis e ciclo dirigido | 10; ordem, alcançáveis e não alcançáveis; cores distinguem recursão ativa e finalizada |
 | Dijkstra por distância e por tempo | 11; fila de prioridade é apenas coleção auxiliar |
 | Conectividade e componentes | 12; componentes na projeção não direcionada |
 | Comparação de três rotas | 13 |

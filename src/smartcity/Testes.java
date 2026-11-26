@@ -90,7 +90,14 @@ public final class Testes {
         s.remover(20); verificar(s.consistente() && !s.rota(10,40,Grafo.Criterio.DISTANCIA).caminho.contains(20), "remoção integrada");
         rejeitar(() -> s.conectar(999,40,1,1,false), "validação pela árvore");
         rejeitar(() -> s.cadastrar(10,"Duplicado",1), "duplicação integrada"); verificar(s.consistente(), "consistência após erros");
+        SmartCity d = SmartCity.demonstracao(); String desenho = d.desenharArvore(), lista = d.listaAdjacencia();
+        verificar(desenho.contains("\n40 Jardim\n├── E: 20 Estação\n│   ├── E: 10 Centro\n│   └── D: 30 Hospital\n└── D: 60 Universidade"), "desenho da árvore: topo");
+        verificar(desenho.endsWith("        └── D: 80 Ilha"), "desenho da árvore: filho único à direita");
+        verificar(lista.contains("10 → 20 (2.0 km, 12.0 min, ida e volta), 40 (20.0 km, 30.0 min), 50 (8.0 km, 3.0 min)"), "lista de adjacência");
+        verificar(lista.contains("80 → (sem saídas)"), "lista de adjacência: isolado");
+        verificar(d.relatorioDfs(60).contains("Alcançáveis a partir de 60: [40, 60, 70] (3)\nNão alcançáveis: [10, 20, 30, 50, 80]"), "DFS alcançáveis");
         SmartCity vazio = new SmartCity(); verificar(vazio.relatorioCadastro().contains("Total: 0") && vazio.consistente(), "relatórios vazios");
+        verificar(vazio.desenharArvore().endsWith("(árvore vazia)") && vazio.listaAdjacencia().endsWith("(grafo vazio)"), "desenhos vazios");
     }
     private static void testarAleatorios() {
         Random random = new Random(42);

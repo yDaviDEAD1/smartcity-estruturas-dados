@@ -170,5 +170,23 @@ public final class Grafo {
         }
         return componentes;
     }
+    /** Lista de adjacência em texto: um vértice por linha, com as arestas de saída em ordem de ID. */
+    public String listaAdjacencia() {
+        if (adj.isEmpty()) return "(grafo vazio)";
+        StringBuilder r = new StringBuilder();
+        for (int id : vertices()) {
+            if (r.length() > 0) r.append('\n');
+            r.append(id).append(" → ");
+            List<Aresta> lista = adj.get(id);
+            if (lista.isEmpty()) { r.append("(sem saídas)"); continue; }
+            for (int i = 0; i < lista.size(); i++) {
+                Aresta a = lista.get(i);
+                if (i > 0) r.append(", ");
+                r.append(a.destino).append(String.format(Locale.ROOT, " (%.1f km, %.1f min%s)",
+                        a.distancia, a.tempo, adjacentes(a.destino, id) ? ", ida e volta" : ""));
+            }
+        }
+        return r.toString();
+    }
     public boolean conexoNaoDirecionado() { return !adj.isEmpty() && componentesNaoDirecionadas().size() == 1; }
 }

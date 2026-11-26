@@ -124,6 +124,22 @@ public final class ArvoreBinariaBusca {
         if (e == Integer.MIN_VALUE || d == Integer.MIN_VALUE || Math.abs(e - d) > 1) return Integer.MIN_VALUE;
         return 1 + Math.max(e, d);
     }
+    /** Desenho em texto com a raiz no topo; E = filho esquerdo, D = filho direito. */
+    public String desenhar() {
+        if (raiz == null) return "(árvore vazia)";
+        StringBuilder r = new StringBuilder(rotulo(raiz.valor));
+        desenharFilhos(raiz, "", r);
+        return r.toString();
+    }
+    private void desenharFilhos(NoArvore n, String prefixo, StringBuilder r) {
+        if (n.esquerdo != null) desenharNo(n.esquerdo, "E", prefixo, n.direito == null, r);
+        if (n.direito != null) desenharNo(n.direito, "D", prefixo, true, r);
+    }
+    private void desenharNo(NoArvore n, String lado, String prefixo, boolean ultimo, StringBuilder r) {
+        r.append('\n').append(prefixo).append(ultimo ? "└── " : "├── ").append(lado).append(": ").append(rotulo(n.valor));
+        desenharFilhos(n, prefixo + (ultimo ? "    " : "│   "), r);
+    }
+    private static String rotulo(Localidade l) { return l.getId() + " " + l.getNome(); }
     public void balancear() { List<Localidade> ordenados = emOrdem(); raiz = construir(ordenados, 0, ordenados.size() - 1); }
     private NoArvore construir(List<Localidade> lista, int inicio, int fim) {
         if (inicio > fim) return null;

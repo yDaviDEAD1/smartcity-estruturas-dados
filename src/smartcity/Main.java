@@ -12,8 +12,8 @@ public final class Main {
         if (args.length > 0 && args[0].equals("--testes")) { Testes.executar(); return; }
         if (args.length > 0 && args[0].equals("--demo")) {
             SmartCity s = SmartCity.demonstracao();
-            System.out.println(s.relatorioCadastro()); System.out.println(s.relatorioArvore(10, 80, 999));
-            System.out.println(s.relatorioRede()); System.out.println(s.compararRotas(10, 40)); System.out.println(s.armazenamento()); return;
+            System.out.println(s.relatorioCadastro()); System.out.println(s.desenharArvore()); System.out.println(s.relatorioArvore(10, 80, 999));
+            System.out.println(s.listaAdjacencia()); System.out.println(s.relatorioDfs(60)); System.out.println(s.relatorioRede()); System.out.println(s.compararRotas(10, 40)); System.out.println(s.armazenamento()); return;
         }
         new Main().executar();
     }
@@ -32,15 +32,15 @@ public final class Main {
                     }
                     case 3: { int id = inteiro("ID a atualizar (será preservado): "); sistema.consultar(id); sistema.atualizar(id, texto("Novo nome: "), longo("Nova população: ")); sucesso(); break; }
                     case 4: { int id = inteiro("ID a remover: "); System.out.println(sistema.consultar(id)); if (sim("Remover localidade e todas as suas conexões? (s/n): ")) { sistema.remover(id); sucesso(); } else System.out.println("Cancelado."); break; }
-                    case 5: System.out.println(sistema.relatorioArvore()); System.out.println(sistema.armazenamento()); break;
+                    case 5: System.out.println(sistema.desenharArvore()); System.out.println(sistema.relatorioArvore()); System.out.println(sistema.armazenamento()); break;
                     case 6: System.out.println(sistema.percursos()); break;
-                    case 7: sistema.balancear(); sucesso(); System.out.println(sistema.relatorioArvore()); break;
+                    case 7: sistema.balancear(); sucesso(); System.out.println(sistema.desenharArvore()); System.out.println(sistema.relatorioArvore()); break;
                     case 8: gerenciarConexoes(); break;
                     case 9: {
                         Grafo.ResultadoBfs b = sistema.bfs(inteiro("Origem: "), inteiro("Destino: "));
                         System.out.println("Ordem BFS: " + b.ordem + "\nNíveis: " + b.niveis + "\nVisitados: " + b.ordem.size() + "\nNão alcançados: " + b.naoAlcancados + "\n" + sistema.descreverRota(b.rota)); break;
                     }
-                    case 10: System.out.println("DFS: " + sistema.dfs(inteiro("Origem: "))); System.out.println(sistema.relatorioRede()); break;
+                    case 10: System.out.println(sistema.relatorioDfs(inteiro("Origem: "))); System.out.println(sistema.relatorioRede()); break;
                     case 11: {
                         int origem = inteiro("Origem: "), destino = inteiro("Destino: "), criterio = inteiro("1 Distância | 2 Tempo: ");
                         if (criterio != 1 && criterio != 2) throw new IllegalArgumentException("Critério inválido.");
@@ -67,7 +67,7 @@ public final class Main {
     private void gerenciarConexoes() throws IOException {
         System.out.println("1 Adicionar | 2 Remover | 3 Alterar pesos | 4 Listar | 5 Vizinhos, graus e adjacência | 0 Voltar");
         int op = inteiro("Opção: "); if (op == 0) return;
-        if (op == 4) { System.out.println(sistema.conexoes()); return; }
+        if (op == 4) { System.out.println(sistema.listaAdjacencia()); System.out.println(sistema.conexoes()); return; }
         if (op < 1 || op > 5) throw new IllegalArgumentException("Opção inválida.");
         int origem = inteiro("Origem: "), destino = inteiro("Destino: ");
         if (op == 5) { System.out.println(sistema.vizinhanca(origem, destino)); return; }

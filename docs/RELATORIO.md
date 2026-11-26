@@ -38,7 +38,7 @@ A comparação demonstra que minimizar a quantidade de conexões não equivale a
 
 ## 5. Validação executada na preparação
 
-A suíte automatizada realizou **2.243 verificações** com sucesso. Ela inclui os percursos e as remoções da ABB, reconstrução, erros de cadastro, operações atômicas de mão dupla, direção das arestas, pesos zero, ciclos, vértices isolados e preservação do grafo após balanceamento.
+A suíte automatizada realizou **2.249 verificações** com sucesso. Ela inclui os percursos e as remoções da ABB, reconstrução, erros de cadastro, operações atômicas de mão dupla, direção das arestas, pesos zero, ciclos, vértices isolados e preservação do grafo após balanceamento.
 
 Como verificação independente de rotas, 12 grafos pseudoaleatórios de 7 vértices foram comparados a Floyd-Warshall para distância, tempo e custo unitário. A árvore também foi submetida a 400 passos pseudoaleatórios de inserção e remoção, comparando a ordem e a contagem com um conjunto de referência.
 

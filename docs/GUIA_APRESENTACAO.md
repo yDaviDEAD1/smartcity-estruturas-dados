@@ -82,7 +82,7 @@ Davi: “Atualizar nome não muda o ID nem as conexões. O texto das rotas vem d
 
 ### 15. Validação | Os dois | 1 minuto
 
-“A suíte tem 2.243 verificações. Além de exemplos fixos, os caminhos foram comparados a Floyd-Warshall em grafos pseudoaleatórios; a ABB foi comparada a um conjunto ordenado em sequências de inserção e remoção.” A contagem significa verificações, não 2.243 cenários independentes. Depois que executarem pessoalmente, podem dizer que reproduziram os testes.
+“A suíte tem 2.249 verificações. Além de exemplos fixos, os caminhos foram comparados a Floyd-Warshall em grafos pseudoaleatórios; a ABB foi comparada a um conjunto ordenado em sequências de inserção e remoção.” A contagem significa verificações, não 2.249 cenários independentes. Depois que executarem pessoalmente, podem dizer que reproduziram os testes.
 
 ### 16. Divisão e decisões | Os dois | 1 minuto
 

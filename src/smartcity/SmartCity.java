@@ -67,6 +67,14 @@ public final class SmartCity {
         return "RELATÓRIO C — TRANSPORTES\nVértices: " + grafo.vertices().size() + "\nArestas direcionadas: " + grafo.arestas().size() + "\nIsolados: " + grafo.isolados() + "\nComponentes (projeção não direcionada): " + grafo.componentesNaoDirecionadas() + "\nRede não direcionada conexa: " + grafo.conexoNaoDirecionado() + "\nCiclo direcionado: " + grafo.temCicloDirecionado() + "\nMaior grau total (entrada + saída): " + maiores + " | grau=" + Math.max(0, max);
     }
     public String conexoes() { return "Vértices: " + grafo.vertices() + "\nArestas: " + grafo.arestas(); }
+    public String desenharArvore() { return "ÁRVORE (E = filho esquerdo, D = filho direito)\n" + arvore.desenhar(); }
+    public String listaAdjacencia() { return "LISTA DE ADJACÊNCIA (arestas de saída de cada vértice)\n" + grafo.listaAdjacencia(); }
+    public String relatorioDfs(int origem) {
+        List<Integer> ordem = dfs(origem);
+        List<Integer> alcancaveis = new ArrayList<>(ordem); Collections.sort(alcancaveis);
+        List<Integer> naoAlcancaveis = grafo.vertices(); naoAlcancaveis.removeAll(alcancaveis);
+        return "Ordem DFS: " + ordem + "\nAlcançáveis a partir de " + origem + ": " + alcancaveis + " (" + alcancaveis.size() + ")\nNão alcançáveis: " + naoAlcancaveis;
+    }
     public String vizinhanca(int id, int destino) { consultar(id); consultar(destino); return "Vizinhos de saída: " + grafo.vizinhos(id) + "\nGrau entrada: " + grafo.grauEntrada(id) + "\nGrau saída: " + grafo.grauSaida(id) + "\nAdjacente a " + destino + ": " + grafo.adjacentes(id, destino); }
     public boolean consistente() {
         List<Integer> ids = new ArrayList<>(); for (Localidade l : arvore.emOrdem()) ids.add(l.getId());
