@@ -22,7 +22,7 @@ Integrantes: Davi da Silva Meireles Veloso e Juan Castro Mendonça de Oliveira. 
 
 ### 3. Árvore binária de busca | Davi | 1 minuto
 
-“Para cada nó, IDs menores ficam à esquerda e maiores à direita. Essa regra permite descartar uma subárvore a cada comparação. Na base inicial, a raiz é 40; para buscar 10, visitamos 40, 20 e 10: três comparações de chave.”
+“Para cada nó, IDs menores ficam à esquerda e maiores à direita. Essa regra permite descartar uma subárvore a cada comparação. Na base inicial, a raiz é 40; para buscar 10, visitamos 40, 20 e 10: três comparações de chave.” Mostrar a opção **5**, que desenha a árvore em texto com a raiz no topo (E = filho esquerdo, D = filho direito).
 
 ### 4. Remoção | Davi | 1 minuto
 
@@ -42,7 +42,7 @@ Para demonstrar os três casos, use uma sessão nova para cada exemplo: remover 
 
 ### 7. Grafo e conexões | Juan | 1 minuto
 
-“Cada ID cadastrado corresponde a um vértice. Cada aresta guarda origem, destino, quilômetros e minutos. Mão dupla vira duas arestas direcionadas com pesos equivalentes.” Mostrar que `HashMap` e listas apenas armazenam o grafo construído pelo projeto; não são biblioteca de algoritmos de grafos.
+“Cada ID cadastrado corresponde a um vértice. Cada aresta guarda origem, destino, quilômetros e minutos. Mão dupla vira duas arestas direcionadas com pesos equivalentes.” Mostrar que `HashMap` e listas apenas armazenam o grafo construído pelo projeto; não são biblioteca de algoritmos de grafos. Na opção **8**, sub-opção **4**, mostrar a lista de adjacência impressa vértice a vértice.
 
 ### 8. BFS | Juan | 1 minuto
 
@@ -52,11 +52,17 @@ Para demonstrar os três casos, use uma sessão nova para cada exemplo: remover 
 
 “A busca em profundidade segue um ramo até o fim e depois retorna. Na base, a partir de 10: **10, 20, 30, 40, 60, 70, 50**. Para ciclos dirigidos, distinguimos vértices ativos na recursão e já concluídos. Encontrar uma aresta para um ativo indica ciclo.” A conexão 10 ↔ 20 já forma ciclo dirigido; não aplicar a regra de ignorar o pai usada em grafos não direcionados.
 
-### 10. Dijkstra | Juan | 1 minuto e meio
+Demonstrar a opção **10** com origem **60**: só **40, 60 e 70** são alcançáveis, porque o 40 só tem saída para o 60 e o grafo respeita a direção.
+
+### 10. BFS × DFS | Juan | 1 minuto
+
+“As duas visitam cada vértice e cada aresta no máximo uma vez, então custam O(V + E). A BFS usa fila e anda por camadas; a DFS usa a pilha da recursão e vai fundo num ramo. Por isso só a BFS garante o menor número de arestas.” Comparar as ordens a partir de 10: BFS **10, 20, 40, 50, 30, 60, 70**; DFS **10, 20, 30, 40, 60, 70, 50**. O enunciado pede essa comparação explicitamente.
+
+### 11. Dijkstra | Juan | 1 minuto e meio
 
 “Começamos com custo zero na origem. A fila de prioridade entrega o menor custo conhecido. Para cada vizinho, somamos o peso da aresta. Se melhorar o custo, atualizamos distância e predecessor e colocamos o novo estado na fila.” Mostrar o trecho `candidato < custos.getOrDefault(...)` e o descarte de estados antigos. Pesos negativos são rejeitados porque invalidam a garantia do algoritmo.
 
-### 11. Três critérios de rota | Juan | 2 minutos com demonstração
+### 12. Três critérios de rota | Juan | 2 minutos com demonstração
 
 Menu **13**, origem **10**, destino **40**:
 
@@ -68,23 +74,23 @@ Menu **13**, origem **10**, destino **40**:
 
 “A rota direta usa menos conexões, mas não é a mais curta nem a mais rápida. Cada algoritmo responde ao objetivo escolhido.”
 
-### 12. Conectividade | Juan | 1 minuto
+### 13. Conectividade | Juan | 1 minuto
 
 “As rotas respeitam as setas. Para agrupar a rede em componentes, ignoramos as setas em uma projeção temporária. Isso mede conectividade fraca, não forte.” A base tem duas componentes: [10, 20, 30, 40, 50, 60, 70] e [80]. Não confundir estar na mesma componente não direcionada com conseguir ir e voltar entre qualquer par.
 
-### 13. Integração e relatórios | Davi e Juan | 1 minuto e meio
+### 14. Integração e relatórios | Davi e Juan | 1 minuto e meio
 
 Davi: “Atualizar nome não muda o ID nem as conexões. O texto das rotas vem da árvore atualizada.” Juan: “Ao remover uma localidade, removemos o vértice e todas as arestas incidentes. Reconstruir a árvore não mexe no grafo.” Listar relatórios de cadastro, árvore, rede e rotas.
 
-### 14. Complexidade | Os dois | 1 minuto
+### 15. Complexidade | Os dois | 1 minuto
 
 “A busca da ABB depende da altura: O(h). Reconstruir custa O(N). As travessias BFS e DFS custam O(V+E), além da ordenação das saídas em alguns métodos. O Dijkstra usa fila de prioridade com estados repetidos, com limite O((V+E) log(V+E)).” N é a quantidade de localidades, V a de vértices e E a de arestas. Consultar a tabela de complexidade no README para as particularidades do código.
 
-### 15. Validação | Os dois | 1 minuto
+### 16. Validação | Os dois | 1 minuto
 
 “A suíte tem 2.249 verificações. Além de exemplos fixos, os caminhos foram comparados a Floyd-Warshall em grafos pseudoaleatórios; a ABB foi comparada a um conjunto ordenado em sequências de inserção e remoção.” A contagem significa verificações, não 2.249 cenários independentes. Depois que executarem pessoalmente, podem dizer que reproduziram os testes.
 
-### 16. Divisão e decisões | Os dois | 1 minuto
+### 17. Divisão e decisões | Os dois | 1 minuto
 
 Explicar a divisão de revisão e apresentação: Davi, árvore e cadastro; Juan, grafo e rotas; ambos, integração e validação. A implementação inicial e os materiais foram gerados com assistência de IA. Relatar como concluídas apenas as atividades pessoais que já tiverem feito. Encerrar mostrando que árvore e grafo permanecem consistentes.
 
@@ -93,8 +99,8 @@ Explicar a divisão de revisão e apresentação: Davi, árvore e cadastro; Juan
 Use uma sessão nova, com dados originais. O menu 15 executa testes em instâncias separadas.
 
 1. Opção **2**, ID **10**: Centro; 3 comparações.
-2. Opção **6**: mostrar em ordem crescente de 10 a 80.
-3. Opção **9**, origem **10**, destino **40**: ordem, níveis, 7 visitados e ausente 80.
+2. Opção **5**: desenho da árvore; opção **6**: em ordem crescente de 10 a 80.
+3. Opção **9**, origem **10**, destino **40**: ordem, níveis, 7 visitados e ausente 80. Opção **10**, origem **60**: alcançáveis 40, 60 e 70.
 4. Opção **13**, origem **10**, destino **40**: tabela com as três rotas acima.
 5. Opção **13**, origem **10**, destino **80**: nenhum caminho.
 6. Opção **3**, ID **40**, nome **Jardim Atualizado**, população **8000**; repetir comparação para mostrar nome atualizado.

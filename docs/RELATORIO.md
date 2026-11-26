@@ -16,6 +16,8 @@ O módulo `Grafo` usa `HashMap<Integer, List<Aresta>>` para listas de adjacênci
 
 BFS usa fila e visita os vizinhos em ordem crescente de ID. DFS usa recursão. Ciclos dirigidos são identificados pela presença de aresta para um vértice ainda ativo na recursão. Dijkstra usa relaxamento e fila de prioridade, podendo otimizar distância ou tempo.
 
+O sistema gera representações textuais próprias das estruturas. A visualização da árvore desenha a ABB com a raiz no topo e os filhos marcados como E (esquerdo) e D (direito); a listagem de conexões imprime a lista de adjacência de cada vértice, indicando as conexões de ida e volta. A DFS informa a ordem de visita, os vértices alcançáveis a partir da origem e os não alcançáveis. BFS e DFS têm travessia O(V + E); a BFS usa fila e garante o menor número de arestas, enquanto a DFS usa a pilha da recursão e não oferece essa garantia.
+
 As componentes são calculadas na projeção não direcionada, enquanto a alcançabilidade e as rotas preservam a direção das arestas. O menu permite cadastro integrado de vértices, manutenção de arestas, consulta de vizinhos e graus e emissão dos quatro relatórios pedidos.
 
 ## 3. Integração e consistência
@@ -26,7 +28,7 @@ Entradas inválidas recebem mensagens de erro. Números, opções do menu, confi
 
 ## 4. Resultados da base de demonstração
 
-A base fictícia possui 8 localidades, população total de 65.000 e 10 arestas direcionadas. A localidade 80 (Ilha) está isolada. A projeção não direcionada apresenta 2 componentes.
+A base fictícia possui 8 localidades, população total de 65.000 e 10 arestas direcionadas. A localidade 80 (Ilha) está isolada. A projeção não direcionada apresenta 2 componentes. Respeitando a direção, a DFS a partir de 60 alcança apenas 40, 60 e 70.
 
 | Critério entre 10 e 40 | Caminho | Arestas | km | min |
 |---|---|---:|---:|---:|
